@@ -25,7 +25,7 @@ disp("Parameters Initialized ");
 
 Phi    = eye(4) + A * Ts;          
 Gamma0 = ((Ts - tau) * eye(4) + 1/2 * (Ts - tau)^2 * A) * B; 
-Gamma1 = (tau * eye(4) + 1/2 * tau^2 * A) * B;        
+Gamma1 = (tau * eye(4) + 1/2 * (Ts^2 - (Ts - tau)^2) * A) * B;        
 
 %% 构造增广系统矩阵
 n_x = size(Phi, 1);
